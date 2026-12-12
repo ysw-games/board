@@ -1,0 +1,37 @@
+# Third-party software
+
+The project's own code is MIT (see `LICENSE`), except `packages/uci/bin/fairy-host.cjs` (GPL-3.0-or-later). GPL-3 engines run only as separate programs (a Web Worker in
+the browser, a child process in Node) and talk to our code over the UCI text protocol.
+
+| Component | Version | License | Where it runs | Source |
+|---|---|---|---|---|
+| Stockfish (npm `stockfish`, by nmrugg) | 19.0.1 | GPL-3.0 | Worker / child process | https://github.com/nmrugg/stockfish.js (engine: https://github.com/official-stockfish/Stockfish) |
+| Fairy-Stockfish (npm `fairy-stockfish-nnue.wasm`) | 1.1.12 | GPL-3.0 | Worker / child process | https://github.com/fairy-stockfish/fairy-stockfish.wasm (engine: https://github.com/fairy-stockfish/Fairy-Stockfish) |
+| `packages/uci/bin/fairy-host.cjs` (ours, Node only, not shipped) | - | GPL-3.0-or-later | child process with the engine | this repository |
+| KataGo human-SL model `b18c384nbt-humanv0` and ported feature code (`packages/go/src/features.ts`) | - | MIT | browser / Node | https://github.com/lightvector/KataGo (notice: `packages/go/LICENSE-KataGo.txt`) |
+| onnxruntime-web | 1.22.0 | MIT | browser / Node | https://github.com/microsoft/onnxruntime |
+| chess.js | 1.4.0 | BSD-2-Clause | browser / Node | https://github.com/jhlywa/chess.js |
+| lichess-org/chess-openings (opening names, data only; `apps/playground/src/openings/data/NOTICE.md`) | commit 48a8c0e | CC0-1.0 | browser | https://github.com/lichess-org/chess-openings |
+| ffish | 0.7.10 | GPL-3.0 | **tests only** (oracle for `@bgp/fairy-rules`; never bundled) | https://github.com/fairy-stockfish/Fairy-Stockfish |
+
+## Corresponding source of the shipped engine files
+The web app ships these GPL-3.0 engine builds unmodified. Their complete corresponding source
+(engine C++ sources, build scripts and the license) is at the exact commits below.
+
+| Shipped files (`dist/bgp/engines/...`) | npm package | Source commit | Source archive |
+|---|---|---|---|
+| `stockfish/stockfish-19-lite-single.js`, `.wasm` | `stockfish@19.0.1` | nmrugg/stockfish.js tag `v19.0.1`, commit `0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6` | https://github.com/nmrugg/stockfish.js/archive/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6.tar.gz |
+| `fairy-stockfish/stockfish.js`, `.wasm`, `.worker.js` | `fairy-stockfish-nnue.wasm@1.1.12` | fairy-stockfish/fairy-stockfish.wasm commit `b2e693ef1e111233ce3fb40685921708b3276ed6` (the package's published `gitHead`) | https://github.com/fairy-stockfish/fairy-stockfish.wasm/archive/b2e693ef1e111233ce3fb40685921708b3276ed6.tar.gz |
+
+Build instructions are in each repository's README (stockfish.js: `build.js`, emscripten).
+Before a public launch, mirror both archives on a server we control (GPL-3 section 6(d) requires
+the source to stay available as long as the binaries are offered), and update the links here.
+Questions about the source: contact the site operator listed on the site.
+
+## Obligations when deploying the web app
+- Serve the GPL-3 license text and the source links above next to the engine files. The
+  playground build copies `COPYING-GPL-3.txt` and `ENGINES-SOURCE.txt` into `dist/bgp/engines/`.
+- The engine files are used unmodified. If they are ever modified or rebuilt, publish the
+  modified source too.
+- `@bgp/fairy-rules` was written from the published game rules and black-box comparison with
+  ffish; no Fairy-Stockfish/ffish source was read or copied (see each module's header).

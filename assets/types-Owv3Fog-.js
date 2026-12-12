@@ -1,0 +1,1 @@
+var e=class extends Error{move;positionKey;constructor(e,t,n){super(`illegal move ${e} in ${t}${n?`: ${n}`:``}`),this.move=e,this.positionKey=t,this.name=`IllegalMoveError`}};export{e as t};

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>보드게임</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var other = {"extinction":"https://sim.ysw.kr/","city":"https://sim.ysw.kr/","land":"https://sim.ysw.kr/","forest":"https://sim.ysw.kr/","song":"https://sim.ysw.kr/","valley":"https://sim.ysw.kr/","geojeom":"https://arena.ysw.kr/","mangru":"https://arena.ysw.kr/","volleyball":"https://sports.ysw.kr/","sepak":"https://sports.ysw.kr/","curling":"https://sports.ysw.kr/"};
+        var seg = location.pathname.split('/').filter(Boolean)[0] || '';
+        var to = other[seg] ? other[seg] + location.pathname.slice(1) : '/';
+        location.replace(to + location.search + location.hash);
+      })();
+    </script>
+    <style>body{margin:0;padding:48px 24px;font:18px/1.6 system-ui,sans-serif;background:#22282b;color:#f1ede4}a{color:inherit;font-weight:700}</style>
+  </head>
+  <body><p>없는 주소입니다. <a href="/">처음으로</a></p></body>
+</html>

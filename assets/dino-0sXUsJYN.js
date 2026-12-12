@@ -1,0 +1,1 @@
+function e(){throw Error(`the dino sim lives on the sim site`)}export{e as mountDino};

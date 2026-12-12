@@ -1,0 +1,1 @@
+function e(){throw Error(`the matches live on the arena and sports sites`)}export{e as mountMatch};

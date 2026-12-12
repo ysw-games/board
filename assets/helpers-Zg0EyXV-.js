@@ -1,0 +1,1 @@
+function e(e){let t=1e-4*Math.min(Math.abs(e),100);return e>0?1-t:e<0?t:.5}export{e as t};
