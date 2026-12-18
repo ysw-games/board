@@ -1,0 +1,1 @@
+export{v as CHESSJS_FAST_PATH,i as CHESS_PENALTY,t as CP_LOGISTIC_K,m as START_FEN,c as STOCKFISH_ELO_MAX,l as STOCKFISH_ELO_MIN,n as chess,n as default,a as chessLooksLegal,f as chessNotation,o as chessPenalty,g as chessRules,r as chessWinProbability,u as createChessEngine,s as isRimPawnMove,h as moveToSan,_ as sanToUci,p as splitPgn,d as uciPosition}from"./src-auVAw5B-.js";

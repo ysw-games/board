@@ -1,0 +1,1 @@
+function e(e){let t=Promise.resolve(),n=e=>{let n=t.then(e);return t=n.catch(()=>void 0),n},r={analyse:(t,r,i)=>n(()=>e.analyse(t,r,i)),dispose:()=>n(async()=>e.dispose())};return e.scoreAll&&(r.scoreAll=(t,r)=>n(()=>e.scoreAll(t,r))),r}export{e as t};

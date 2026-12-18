@@ -1,0 +1,1 @@
+function e(){throw Error(`the land sim lives on the sim site`)}export{e as mountLand};

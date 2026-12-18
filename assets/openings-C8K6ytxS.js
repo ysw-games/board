@@ -1,0 +1,1 @@
+import"./book-BqGpvVBT.js";export{t as bookFor}from"./openings-DpB0CA3D.js";
