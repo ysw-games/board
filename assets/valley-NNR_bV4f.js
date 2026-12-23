@@ -1,0 +1,1 @@
+function e(){throw Error(`the valley sim lives on the sim site`)}export{e as mountValley};
